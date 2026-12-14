@@ -3,7 +3,7 @@
    1. API CONFIGURATION
 ===================================================== */
 
-const API = "http://127.0.0.1:8000/api";
+const API = "https://resumeiq-mvbc.onrender.com/api";
 
 const ACCOUNT_API = `${API}/accounts/`;
 const RESUME_API = `${API}/resumes/`;
