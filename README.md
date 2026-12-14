@@ -6,10 +6,8 @@
 3. On first run, the script creates `backend/.env` and stops. Open it and replace the placeholder with your own Google AI Studio API key. Never share or commit this key.
 4. Run `./start.sh` again. It installs dependencies, applies migrations, starts Django and the frontend, and opens the login page at `http://127.0.0.1:5500/index.html`.
 
-Stop servers with Control+C. The backend is `http://127.0.0.1:8000`; Django admin is `http://127.0.0.1:8000/admin/`.
+Stop servers with Control+C. 
 
-## Admin template permissions
-Create your administrator account with `cd backend && source venv/bin/activate && python manage.py createsuperuser`. Sign in at `/admin/`. Only staff/superusers can create, publish, unpublish, edit or delete templates. Normal users can only see and download published templates.
 
 ## Features in this build
 - Separate authenticated user accounts and per-user resume lists.
