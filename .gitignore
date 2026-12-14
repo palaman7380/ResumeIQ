@@ -1,0 +1,49 @@
+
+# Environment variables and API keys
+# Protect real environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+**/venv/
+**/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+**/db.sqlite3
+
+# Uploaded resumes and private files
+media/
+uploads/
+**/media/
+**/uploads/
+
+# Django generated files
+staticfiles/
+
+# macOS
+.DS_Store
+
+# VS Code and IDE
+.vscode/
+.idea/
+
+# Logs and test files
+*.log
+.pytest_cache/
+.coverage
+htmlcov/

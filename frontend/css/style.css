@@ -1,0 +1,1172 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #182238;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+}
+
+/* Left section */
+
+.left-section {
+    background: linear-gradient(145deg, #172554, #4568e8);
+    color: white;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 26px;
+}
+
+.logo span {
+    color: #9eb1ff;
+}
+
+.hero {
+    max-width: 480px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #dce4ff;
+    line-height: 1.7;
+}
+
+.footer-text {
+    color: #c4d0ff;
+    font-size: 13px;
+}
+
+/* Right section */
+
+.right-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 420px;
+}
+
+.form-box h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.form-box > p {
+    color: #748097;
+    margin-bottom: 28px;
+}
+
+.form-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e0e5ed;
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-box input:focus {
+    border-color: #4568e8;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #4568e8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-box button:hover {
+    background: #3454cf;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 22px;
+    color: #748097;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #4568e8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 750px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .left-section {
+        display: none;
+    }
+
+    .right-section {
+        min-height: 100vh;
+    }
+}
+
+
+/* =========================
+   DASHBOARD NAVIGATION
+========================= */
+
+.dashboard-nav {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e8ecf3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+}
+
+.dashboard-nav .logo {
+    color: #182238;
+}
+
+.dashboard-nav .logo span {
+    color: #4568e8;
+}
+
+.dashboard-nav nav {
+    display: flex;
+    gap: 30px;
+}
+
+.dashboard-nav nav a {
+    text-decoration: none;
+    color: #748097;
+    font-weight: 600;
+}
+
+.dashboard-nav nav a.active,
+.dashboard-nav nav a:hover {
+    color: #4568e8;
+}
+
+.profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #edf1ff;
+    color: #4568e8;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   DASHBOARD CONTAINER
+========================= */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #4568e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.welcome-section h1 {
+    margin: 7px 0;
+    font-size: 30px;
+}
+
+.welcome-section p {
+    color: #748097;
+}
+
+.status {
+    background: #edf1ff;
+    color: #4568e8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   DASHBOARD GRID
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 0.9fr;
+    gap: 22px;
+}
+
+.main-workspace,
+.sidebar-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 8px 25px rgba(31,48,85,0.05);
+}
+
+.dashboard-card h3 {
+    margin-bottom: 7px;
+}
+
+.dashboard-card p {
+    color: #748097;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESUME UPLOAD
+========================= */
+
+.upload-area {
+    margin-top: 20px;
+    padding: 32px 15px;
+
+    text-align: center;
+
+    border: 2px dashed #bdc9ee;
+    border-radius: 12px;
+
+    background: #f8faff;
+}
+
+.upload-icon {
+    background: #e9eeff;
+    color: #4568e8;
+
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 12px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.upload-area h4 {
+    margin-bottom: 5px;
+}
+
+.upload-area input {
+    display: none;
+}
+
+.upload-button {
+    display: inline-block;
+    margin-top: 15px;
+
+    padding: 11px 17px;
+
+    background: #4568e8;
+    color: white;
+
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.file-name {
+    margin-top: 10px;
+    color: #159b72 !important;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary-button {
+    background: #4568e8;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 17px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #3454cf;
+}
+
+.main-workspace > .dashboard-card > .primary-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   AI ASSISTANT
+========================= */
+
+.ai-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: #edf1ff;
+    color: #4568e8;
+    font-size: 22px;
+}
+
+.chat-box {
+    background: #f8f9fc;
+    padding: 16px;
+    min-height: 110px;
+    border-radius: 12px;
+    margin-top: 18px;
+}
+
+.ai-message {
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    max-width: 95%;
+}
+
+.chat-input {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e8ecf3;
+    border-radius: 9px;
+    outline: none;
+}
+
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.activity-grid div {
+    background: #f7f8fc;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.activity-grid h2 {
+    font-size: 23px;
+}
+
+.activity-grid span {
+    color: #748097;
+    font-size: 12px;
+}
+
+
+/* =========================
+   TEMPLATES
+========================= */
+
+.template-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.template-item h4 {
+    font-size: 14px;
+}
+
+.template-preview {
+    width: 48px;
+    height: 60px;
+
+    border: 1px solid #dce2ef;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(#dce5ff 8px, white 8px);
+}
+
+.view-link {
+    display: inline-block;
+    margin-top: 18px;
+
+    color: #4568e8;
+    font-weight: bold;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* =========================
+   ANALYSIS DASHBOARD
+========================= */
+
+.analysis-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 25px 0 14px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.score-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #4568e8 0deg 281deg,
+        #e9edf7 281deg 360deg
+    );
+
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.score-circle::before {
+    content: "";
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: white;
+}
+
+.score-circle span {
+    position: relative;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.suggestion {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.suggestion > span {
+    color: #e7a23b;
+}
+
+.suggestion h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+
+/* =========================
+   HIDDEN SECTIONS
+========================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .dashboard-nav {
+        padding: 0 15px;
+    }
+
+    .dashboard-nav nav {
+        gap: 12px;
+    }
+
+    .dashboard-nav nav a {
+        font-size: 12px;
+    }
+
+    .dashboard-container {
+        padding: 0 14px;
+    }
+
+    .dashboard-card {
+        padding: 17px;
+    }
+
+    .score-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chat-input {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+
+/* =================================
+   ADMIN PANEL
+================================= */
+
+.admin-body {
+    background: #f5f7fb;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-welcome h1 {
+    margin: 7px 0;
+    font-size: 30px;
+}
+
+.admin-welcome p {
+    color: #748097;
+}
+
+
+/* Statistics */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+}
+
+.admin-stat-card span {
+    color: #748097;
+    font-size: 13px;
+}
+
+.admin-stat-card h2 {
+    margin-top: 8px;
+    font-size: 28px;
+}
+
+
+/* Upload form */
+
+.admin-upload-card {
+    margin-bottom: 30px;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.admin-section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.admin-section-heading p {
+    color: #748097;
+    font-size: 13px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.admin-form-grid .field {
+    margin-bottom: 17px;
+}
+
+.admin-form-grid .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.admin-form-grid input,
+.admin-form-grid select,
+.admin-form-grid textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e0e5ed;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-form-grid textarea {
+    resize: vertical;
+}
+
+.admin-form-grid input:focus,
+.admin-form-grid select:focus,
+.admin-form-grid textarea:focus {
+    border-color: #4568e8;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* File upload */
+
+.admin-file-area {
+    border: 2px dashed #bdc9ee;
+    border-radius: 12px;
+    background: #f8faff;
+    padding: 25px;
+    text-align: center;
+}
+
+.hidden-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.admin-file-area h4 {
+    margin-bottom: 5px;
+}
+
+.admin-file-area p {
+    color: #748097;
+    font-size: 13px;
+}
+
+
+/* Admin checkboxes */
+
+.admin-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.admin-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-options input {
+    accent-color: #4568e8;
+    width: 16px;
+    height: 16px;
+}
+
+
+/* Template management */
+
+.admin-template-section {
+    margin-top: 30px;
+}
+
+.template-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.template-admin-card {
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.template-admin-card h3 {
+    margin-bottom: 7px;
+}
+
+.template-admin-card p {
+    color: #748097;
+    font-size: 13px;
+}
+
+.template-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.template-tag {
+    padding: 5px 9px;
+    background: #edf1ff;
+    color: #4568e8;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.template-actions button {
+    padding: 8px 11px;
+    border: 1px solid #e0e5ed;
+    border-radius: 7px;
+    background: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.template-actions button:hover {
+    border-color: #4568e8;
+    color: #4568e8;
+}
+
+.template-actions .delete-button {
+    color: #d14343;
+}
+
+.empty-templates {
+    background: white;
+    padding: 35px;
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.empty-templates h3 {
+    margin-bottom: 8px;
+}
+
+.empty-templates p {
+    color: #748097;
+    font-size: 13px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 750px) {
+
+    .admin-stats,
+    .template-list {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .admin-welcome {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .admin-container {
+        padding: 0 14px;
+    }
+
+    .admin-profile > span {
+        display: none;
+    }
+
+    .admin-upload-card {
+        padding: 17px;
+    }
+
+}
+
+
+.admin-file-area .upload-button {
+    display: inline-block;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+
+/* FIX ADMIN FILE INPUT */
+
+.admin-file-area input.template-file-input {
+    display: block !important;
+    width: 100%;
+    max-width: 320px;
+    margin: 18px auto 10px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e0e5ed;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.resume-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.resume-item h4 {
+    margin: 0 0 5px;
+}
+
+.resume-item p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.resume-download {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.template-card {
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: white;
+}
+
+.template-card h4 {
+    margin: 0 0 8px;
+}
+
+.template-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.template-download {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 14px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+
+/* ======================================
+   DYNAMIC ATS SCORE CARD
+====================================== */
+
+.score-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+}
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+    border: 8px solid #4775ed;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#resumeScore {
+    font-size: 30px;
+    font-weight: 700;
+    color: #315bea;
+}
+
+.score-details {
+    flex: 1;
+}
+
+.score-details h3 {
+    margin-bottom: 8px;
+}
+
+.score-details p {
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* =================================
+   NAVIGATION LOGOUT BUTTON
+================================= */
+
+.dashboard-nav nav button {
+    background: #ffffff;
+    color: #4666e8;
+    border: 1px solid #4666e8;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dashboard-nav nav button:hover {
+    background: #4666e8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(70, 102, 232, 0.2);
+}
+
+.dashboard-nav nav button:active {
+    transform: scale(0.97);
+}
+
+
+/* =================================
+   AI CHAT RESUME ATTACHMENT
+================================= */
+
+.attach-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    border: 1px solid #dbe2f0;
+    border-radius: 12px;
+
+    background: #f5f7ff;
+    color: #4361ee;
+
+    font-size: 27px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+.attach-button:hover {
+    background: #4361ee;
+    color: white;
+}
+
+.resume-attachment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 15px;
+    margin-bottom: 12px;
+
+    background: #f5f7ff;
+    border: 1px solid #dbe2f0;
+    border-radius: 12px;
+}
+
+.attachment-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.attachment-icon {
+    font-size: 25px;
+}
+
+.attachment-info strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.attachment-info small {
+    display: block;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.remove-attachment {
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+

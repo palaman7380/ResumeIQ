@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="dashboard-nav">
+
+        <h2 class="logo">Resume<span>IQ</span></h2>
+
+        <nav>
+            <a href="#" onclick="showHome(event)">Home</a>
+
+            <a href="#" onclick="showSection('templates'); return false;">
+                Templates
+            </a>
+
+            <a href="#" onclick="showMyResumes(); return false;">
+                Your Resumes
+            </a>
+
+            <button onclick="logout()">Logout</button>
+        </nav>
+
+        <div class="profile" id="profileInitial">
+            U
+        </div>
+
+    </header>
+
+
+    <!-- 2. MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="eyebrow">
+                    YOUR CAREER WORKSPACE
+                </span>
+
+                <h1>Hello, Welcome! 👋</h1>
+
+                <p>
+                    Upload your resume and let your AI career
+                    assistant review it.
+                </p>
+            </div>
+
+            <span class="status">
+                AI ASSISTANT READY
+            </span>
+
+        </section>
+
+
+        <!-- 3. DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+            <!-- LEFT WORKSPACE -->
+            <div class="main-workspace">
+
+                <!-- RESUME UPLOAD CARD -->
+                <div class="dashboard-card">
+
+                    <h3>Analyse your resume</h3>
+
+                    <p>
+                        Upload your PDF or DOCX resume to get started.
+                    </p>
+
+                    <div class="upload-area">
+
+                        <div class="upload-icon">↑</div>
+
+                        <h4>Drag your resume here</h4>
+
+                        <p>
+                            or choose a file from your device
+                        </p>
+
+                        <input
+                            type="file"
+                            id="resumeFile"
+                            accept=".pdf,.docx"
+                        >
+
+                        <label
+                            for="resumeFile"
+                            class="upload-button"
+                        >
+                            Choose Resume
+                        </label>
+
+                        <p id="fileName" class="file-name"></p>
+
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        onclick="uploadResume()"
+                    >
+                        Upload Resume
+                    </button>
+
+                    <button
+                        class="primary-button"
+                        onclick="analyseResume()"
+                    >
+                        Analyse Resume
+                    </button>
+
+                </div>
+
+
+                <!-- AI CAREER ASSISTANT -->
+                <div class="dashboard-card ai-card">
+
+                    <div class="ai-heading">
+
+                        <div class="ai-icon">✦</div>
+
+                        <div>
+                            <h3>Ask your AI Career Assistant</h3>
+
+                            <p>
+                                Get help improving your resume.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHAT MESSAGES -->
+                    <div class="chat-box" id="chatBox">
+
+                        <div class="ai-message">
+                            Hi! Upload your resume to begin.
+                            You can also ask me questions about
+                            resume writing.
+                        </div>
+
+                    </div>
+
+
+                    <!-- SELECTED RESUME PREVIEW -->
+                    <!-- Only ONE preview element should exist -->
+
+                    <div
+                        id="resumeAttachmentPreview"
+                        class="resume-attachment hidden"
+                    >
+
+                        <div class="attachment-info">
+
+                            <span class="attachment-icon">📄</span>
+
+                            <div>
+                                <strong id="attachmentFileName">
+                                    Selected Resume
+                                </strong>
+
+                                <small>Ready to improve</small>
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="remove-attachment"
+                            onclick="removeResumeAttachment()"
+                            title="Remove selected resume"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <!-- CHAT INPUT -->
+                    <div class="chat-input">
+
+                        <!-- FILE INPUT -->
+                        <input
+                            type="file"
+                            id="chatResumeFile"
+                            accept=".pdf,.docx"
+                            hidden
+                        >
+
+                        <!-- ATTACH BUTTON -->
+                        <button
+                            type="button"
+                            id="attachResumeButton"
+                            class="attach-button"
+                            onclick="document.getElementById('chatResumeFile').click()"
+                            title="Attach your resume"
+                        >
+                            +
+                        </button>
+
+                        <!-- QUESTION INPUT -->
+                        <input
+                            type="text"
+                            id="userQuestion"
+                            placeholder="Ask something about your resume..."
+                        >
+
+                        <!-- ASK AI BUTTON -->
+                        <button
+                            type="button"
+                            class="primary-button"
+                            onclick="askAI()"
+                        >
+                            Ask AI
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="sidebar-workspace">
+
+
+                <!-- ACTIVITY CARD -->
+                <div class="dashboard-card">
+
+                    <h3>Your Activity</h3>
+
+                    <p>
+                        A quick look at your workspace.
+                    </p>
+
+                    <div class="activity-grid">
+
+                        <div>
+                            <h2 id="resumeCount">0</h2>
+                            <span>Resumes Analysed</span>
+                        </div>
+
+                        <div>
+                            <h2 id="downloadCount">0</h2>
+                            <span>Downloads</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLATES CARD -->
+                <div class="dashboard-card">
+
+                    <h3>Resume Templates</h3>
+
+                    <p>
+                        Choose a style for your next application.
+                    </p>
+
+                    <div class="template-item">
+
+                        <div class="template-preview"></div>
+
+                        <div>
+                            <h4>Professional</h4>
+                            <p>Clean and recruiter-friendly</p>
+                        </div>
+
+                    </div>
+
+                    <div class="template-item">
+
+                        <div class="template-preview"></div>
+
+                        <div>
+                            <h4>Modern</h4>
+                            <p>Minimal resume layout</p>
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="#"
+                        onclick="showSection('templates'); return false;"
+                        class="view-link"
+                    >
+                        Explore Templates →
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- 4. DYNAMIC RESUME ANALYSIS -->
+        <section
+            id="analysisSection"
+            class="analysis-section hidden"
+        >
+
+            <h2>AI Resume Analysis</h2>
+
+            <p id="analysisSummary"></p>
+
+
+            <!-- STRENGTHS -->
+            <h3>Strengths</h3>
+            <ul id="strengths"></ul>
+
+
+            <!-- WEAKNESSES -->
+            <h3>Areas to improve</h3>
+            <ul id="weaknesses"></ul>
+
+
+            <!-- SUGGESTIONS -->
+            <h3>Suggestions</h3>
+            <ul id="suggestions"></ul>
+
+
+            <!-- MISSING INFORMATION -->
+            <h3>Missing information to consider</h3>
+            <ul id="missingInformation"></ul>
+
+
+            <!-- ATS FEEDBACK -->
+            <h3>ATS Feedback</h3>
+            <ul id="atsFeedback"></ul>
+
+
+            <!-- ATS SCORE CARD -->
+            <div class="section-heading">
+
+                <h2>Your Resume Analysis</h2>
+
+            </div>
+
+            <div class="dashboard-card score-card">
+
+                <div class="score-circle">
+                    <span id="resumeScore">--</span>
+                </div>
+
+                <div class="score-details">
+
+                    <h3 id="scoreLabel">
+                        ATS Resume Score
+                    </h3>
+
+                    <p id="scoreExplanation">
+                        Your analysis score will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMPROVEMENT SUGGESTIONS -->
+            <div class="section-heading">
+
+                <h2>Improvement Suggestions</h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <ul id="suggestionsDisplay"></ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. RESUME TEMPLATES SECTION -->
+        <section
+            id="extraSection"
+            class="dashboard-card hidden"
+        >
+
+            <h2 id="extraTitle">
+                Resume Templates
+            </h2>
+
+            <p id="extraDescription">
+                Explore templates published by the admin.
+            </p>
+
+
+            <!-- TOP TEMPLATES -->
+            <h3>Top Templates</h3>
+
+            <div
+                id="topTemplatesList"
+                class="templates-grid"
+            >
+                <p>Loading top templates...</p>
+            </div>
+
+
+            <!-- ALL TEMPLATES -->
+            <h3>All Templates</h3>
+
+            <div
+                id="templatesList"
+                class="templates-grid"
+            >
+                <p>Loading templates...</p>
+            </div>
+
+        </section>
+
+
+        <!-- 6. MY UPLOADED RESUMES -->
+        <section
+            id="myResumesSection"
+            class="dashboard-card hidden"
+        >
+
+            <h2>My Uploaded Resumes</h2>
+
+            <p>
+                All your uploaded resumes are listed here.
+            </p>
+
+            <div id="myResumesList">
+
+                <p>Loading your resumes...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 7. JAVASCRIPT LIBRARIES -->
+
+    <!-- MARKDOWN FORMATTING -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+    <!-- HTML SANITIZATION -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
+    <!-- RESUMEIQ JAVASCRIPT -->
+    <script src="js/script.js"></script>
+    <script src="js/chat-attachment.js"></script>
+
+    <!-- DASHBOARD AUTHENTICATION -->
+    <script src="js/dashboard-auth.js"></script>
+
+</body>
+
+</html>

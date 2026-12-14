@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ | Admin Panel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <!-- Navbar -->
+    <header class="dashboard-nav">
+
+        <h2 class="logo">Resume<span>IQ</span></h2>
+
+        <div class="admin-profile">
+            <span>Administrator</span>
+            <div class="profile">A</div>
+        </div>
+
+    </header>
+
+
+    <main class="admin-container">
+
+        <!-- Welcome -->
+        <section class="admin-welcome">
+
+            <div>
+                <span class="eyebrow">ADMINISTRATION</span>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>Manage your resume templates and featured content.</p>
+            </div>
+
+            <span class="status">ADMIN ACCESS</span>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <span>Total Templates</span>
+                <h2 id="totalTemplates">0</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Top Templates</span>
+                <h2 id="topTemplates">0</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Published</span>
+                <h2 id="publishedTemplates">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Upload Template -->
+        <section class="dashboard-card admin-upload-card">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Upload New Template</h2>
+                    <p>Add a new resume template to your library.</p>
+                </div>
+
+            </div>
+
+
+            <form id="templateForm">
+
+                <div class="admin-form-grid">
+
+                    <!-- Template Name -->
+                    <div class="field">
+
+                        <label for="templateTitle">
+                            Template Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="templateTitle"
+                            placeholder="e.g. Professional Developer"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="field">
+
+                        <label for="templateCategory">
+                            Category
+                        </label>
+
+                        <select id="templateCategory" required>
+
+                            <option value="">Select category</option>
+
+                            <option value="Fresher">Fresher</option>
+
+                            <option value="Experienced">Experienced</option>
+
+                            <option value="Software Developer">
+                                Software Developer
+                            </option>
+
+                            <option value="Data Scientist">
+                                Data Scientist
+                            </option>
+
+                            <option value="Designer">Designer</option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="field full-width">
+
+                        <label for="templateDescription">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="templateDescription"
+                            placeholder="Describe this resume template..."
+                            rows="3"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- File Upload -->
+                    <div class="field full-width">
+
+                        <label for="templateFile">
+                            Upload Template File
+                        </label>
+
+                        <div class="admin-file-area">
+
+                            <span class="upload-icon">↑</span>
+
+                            <h4>Choose your resume template</h4>
+
+                            <p>
+                                PDF or DOCX files, maximum 10 MB
+                            </p>
+
+                            <!-- Actual File Input -->
+                            <input
+                                type="file"
+                                id="templateFile"
+                                class="template-file-input"
+                                accept=".pdf,.docx"
+                                required
+                            >
+
+                            <!-- Selected File Name -->
+                            <p
+                                id="templateFileName"
+                                class="file-name"
+                            >
+                                No file selected
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Admin Options -->
+                <div class="admin-options">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="isTopTemplate"
+                        >
+
+                        Mark as Top Template
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="isPublished"
+                            checked
+                        >
+
+                        Publish Template
+
+                    </label>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    + Add Template
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Template Management -->
+        <section class="admin-template-section">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Manage Templates</h2>
+
+                    <p>
+                        View and manage your uploaded templates.
+                    </p>
+                </div>
+
+                <span class="status">TEMPLATE LIBRARY</span>
+
+            </div>
+
+
+            <div id="templateList" class="template-list">
+
+                <div class="empty-templates">
+
+                    <h3>No templates uploaded yet</h3>
+
+                    <p>
+                        Your uploaded templates will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
